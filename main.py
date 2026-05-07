@@ -1,19 +1,20 @@
+"""
+Project Report Generator - Main Entry Point
+Step 2: Folder selection with modular structure
+"""
+
 import sys
-from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel, QVBoxLayout, QWidget
-from PyQt6.QtCore import Qt
-
-class MainWindow(QMainWindow):
-    
-    def __init__(self):
-        super().__init__()
-    
-        self.setWindowTitle("CFA")
-        self.setGeometry(300, 200, 800, 600)
-
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QFont
+from ui.main_window import MainWindow
 
 def main():
     app = QApplication(sys.argv)
+    font = QFont("Segoe UI", 9)
+    app.setFont(font)
+    app.setStyle('Fusion')
     window = MainWindow()
+    window.setWindowTitle("CFA")
     window.show()
     sys.exit(app.exec())
 
